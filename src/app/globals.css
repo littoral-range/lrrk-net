@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #050607;
+  --g1: #0e1012;
+  --g2: #13161a;
+  --g3: #1b2026;
+
+  --c: #00e5ff;
+  --m: #ff2bd6;
+  --y: #ffd400;
+
+  /* Halftone “zoom layers” — controlled by JS breath engine */
+  --ht1: 10px;
+  --ht2: 18px;
+  --ht3: 36px;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.86);
+}
+
+::selection {
+  background: rgba(0, 229, 255, 0.25);
+}
+
+/* Hairline separators in dark grey */
+.hr-dark {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+/* “Breathing” wrapper: JS writes --bx/--by/--br */
+.breathable {
+  transform: translate3d(var(--bx, 0px), var(--by, 0px), 0) rotate(var(--br, 0deg));
+  transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 1200ms ease,
+    opacity 1200ms ease;
+  will-change: transform, filter, opacity;
+}
+
+/* Halftone layers: dot fields, multi-zoom */
+.halftone-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.1;
+  filter: blur(0.2px);
+}
+
+.halftone-c {
+  background-image: radial-gradient(circle at 1px 1px, rgba(0, 229, 255, 0.75) 1px, transparent 1.2px);
+  background-size: var(--ht1) var(--ht1);
+}
+
+.halftone-m {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 43, 214, 0.7) 1px, transparent 1.2px);
+  background-size: var(--ht2) var(--ht2);
+  transform: translate3d(0, 0, 0) rotate(0.4deg);
+  opacity: 0.075;
+}
+
+.halftone-y {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 212, 0, 0.6) 1px, transparent 1.25px);
+  background-size: var(--ht3) var(--ht3);
+  transform: translate3d(0, 0, 0) rotate(-0.35deg);
+  opacity: 0.06;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .breathable {
+    transition: none;
+    transform: none;
+  }
+}
